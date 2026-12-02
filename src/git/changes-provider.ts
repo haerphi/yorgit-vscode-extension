@@ -8,11 +8,15 @@ import {
     EventEmitter,
     l10n,
     ProviderResult,
+    TabInputText,
+    TabInputTextDiff,
     ThemeColor,
     ThemeIcon,
     TreeDataProvider,
     TreeItem,
     TreeItemCollapsibleState,
+    TreeItemLabel,
+    window,
 } from 'vscode';
 
 /**
@@ -56,12 +60,49 @@ const NEW_FILE_STATUSES = new Set([Status.UNTRACKED, Status.INDEX_ADDED]);
  * que BranchesProvider — pas besoin d'appeler refresh() manuellement après une
  * opération passant par l'API vscode.git.
  */
-export class ChangesProvider implements TreeDataProvider<ChangeNode> {
+export class ChangesProvider implements TreeDataProvider<ChangeNode>, Disposable {
     private readonly _onDidChangeTreeData = new EventEmitter<void>();
     readonly onDidChangeTreeData: Event<void> = this._onDidChangeTreeData.event;
 
     private gitRepository: Repository | undefined;
     private repoStateListener: Disposable | undefined;
+    private activeFilePath: string | undefined = ChangesProvider.readActiveFilePath();
+    private readonly tabListeners: Disposable[];
+
+    constructor() {
+        // L'API Tab (plutôt que activeTextEditor) couvre aussi les onglets de diff, et garde
+        // le fichier actif quand le focus passe dans une vue latérale (ex: vue Commit).
+        const onTabsChange = () => this.updateActiveFile();
+        this.tabListeners = [
+            window.tabGroups.onDidChangeTabs(onTabsChange),
+            window.tabGroups.onDidChangeTabGroups(onTabsChange),
+        ];
+    }
+
+    dispose(): void {
+        this.repoStateListener?.dispose();
+        this.tabListeners.forEach(d => d.dispose());
+        this._onDidChangeTreeData.dispose();
+    }
+
+    private static readActiveFilePath(): string | undefined {
+        const input = window.tabGroups.activeTabGroup.activeTab?.input;
+        if (input instanceof TabInputText) {
+            return input.uri.fsPath;
+        }
+        if (input instanceof TabInputTextDiff) {
+            return input.modified.fsPath;
+        }
+        return undefined;
+    }
+
+    private updateActiveFile(): void {
+        const next = ChangesProvider.readActiveFilePath();
+        if (next !== this.activeFilePath) {
+            this.activeFilePath = next;
+            this._onDidChangeTreeData.fire();
+        }
+    }
 
     setRepository(repository: Repository): void {
         this.repoStateListener?.dispose();
@@ -101,7 +142,13 @@ export class ChangesProvider implements TreeDataProvider<ChangeNode> {
         const fileName = path.basename(change.uri.fsPath);
         const isConflict = resourceGroup === 'conflict';
 
-        const item = new TreeItem(fileName);
+        // Surlignage du nom (même rendu que les correspondances de recherche) plutôt
+        // qu'une sélection : reveal() volerait le focus et la sélection de l'utilisateur.
+        const label: TreeItemLabel | string =
+            change.uri.fsPath === this.activeFilePath
+                ? { label: fileName, highlights: [[0, fileName.length]] }
+                : fileName;
+        const item = new TreeItem(label);
         item.resourceUri = change.uri;
         // change-conflict permet de cibler le menu "Résoudre" uniquement sur les fichiers en conflit.
         item.contextValue = isConflict ? 'change-conflict' : `change-${resourceGroup}`;

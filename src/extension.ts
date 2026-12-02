@@ -101,6 +101,7 @@ export async function activate(context: vscode.ExtensionContext) {
         branchesView,
         remotesView,
         changesView,
+        changesProvider,
         stashView,
         commitViewDisposable,
         disposableRepo,

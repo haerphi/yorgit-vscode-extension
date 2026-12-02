@@ -44,6 +44,7 @@
 - [x] Clic gauche sur un stash → aperçu de son contenu dans la même vue diff que "Changes" (lecture seule, sélection de fichier via QuickPick si le stash en touche plusieurs)
 - [x] Déduplication des modales de confirmation (clé optionnelle dans `ConfirmModal.show`) — re-cliquer sur "Supprimer le stash" ramène la modale existante au lieu d'en empiler une nouvelle
 - [x] Badge sur l'icône de la barre d'activité avec le nombre de fichiers modifiés
+- [x] Fichier ouvert dans l'onglet actif (éditeur ou diff) mis en évidence dans "Changes" (nom surligné, dans Conflits, Staged et Modifications)
 
 ---
 
