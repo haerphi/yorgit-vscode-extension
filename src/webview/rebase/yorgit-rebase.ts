@@ -1087,9 +1087,7 @@ export class YorgitRebase extends LitElement {
         const total = this._entries.length;
         // Le bouton ne s'active que si le regroupement changerait réellement le plan —
         // scopes déjà contigus, scope unique ou aucun scope : rien à faire.
-        const canGroup =
-            !this._keepMerges &&
-            groupEntriesByScope(this._entries).some((e, i) => e !== this._entries[i]);
+        const canGroup = !this._keepMerges && groupEntriesByScope(this._entries).some((e, i) => e !== this._entries[i]);
         // La liste affichée ne fait qu'inverser l'ordre de rendu — realIdx conserve
         // la position dans this._entries pour que les mutations restent correctes.
         const displayList = this._entries.map((entry, realIdx) => ({ entry, realIdx }));

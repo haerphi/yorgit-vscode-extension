@@ -87,7 +87,12 @@ export class RebasePanel {
                                 upstream,
                             );
                         } else {
-                            await RebasePanel._executeRebase(gitApi.git.path, repo.rootUri.fsPath, msg.entries, upstream);
+                            await RebasePanel._executeRebase(
+                                gitApi.git.path,
+                                repo.rootUri.fsPath,
+                                msg.entries,
+                                upstream,
+                            );
                         }
                         await withGitProgress(() => repo.status());
                         panel.webview.postMessage({ type: 'done' });
@@ -119,7 +124,11 @@ export class RebasePanel {
 
                         if (action === abortLabel) {
                             try {
-                                await RebasePanel._spawnGit(gitApi.git.path, ['rebase', '--abort'], repo.rootUri.fsPath);
+                                await RebasePanel._spawnGit(
+                                    gitApi.git.path,
+                                    ['rebase', '--abort'],
+                                    repo.rootUri.fsPath,
+                                );
                                 await withGitProgress(() => repo.status());
                                 vscode.window.showInformationMessage(
                                     vscode.l10n.t('Rebase aborted. The branch is back to its initial state.'),
