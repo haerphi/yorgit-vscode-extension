@@ -10,6 +10,7 @@ import {
     TreeDataProvider,
     TreeItem,
 } from 'vscode';
+import { readParents } from './parent-rebase';
 
 /**
  * Nœud feuille de la TreeView "branches" : une branche locale git réelle.
@@ -44,6 +45,10 @@ export class BranchesProvider implements TreeDataProvider<BranchLeaf> {
     // Filtre de recherche, toujours stocké en minuscules pour une comparaison
     // insensible à la casse sans retraitement à chaque branche.
     private filter = '';
+
+    // Parents enregistrés (`branch.<nom>.parent`), relus à chaque getChildren racine pour
+    // être affichés en description sans appel git asynchrone dans getTreeItem.
+    private parents = new Map<string, string>();
 
     /**
      * Branche le provider sur un dépôt git.
@@ -100,10 +105,18 @@ export class BranchesProvider implements TreeDataProvider<BranchLeaf> {
         // Les when =~ /^branch-local/ et =~ /^branch/ matchent les deux variantes.
         item.contextValue = isCurrent ? 'branch-local-current' : 'branch-local';
 
+        const parent = this.parents.get(branch.name);
+        const parentLabel = parent ? `↳ ${parent}` : undefined;
+
         if (isCurrent) {
             // $(pass-filled) : cercle coloré plein, clairement distinct de la flèche de repliage $(chevron-right).
             item.iconPath = new ThemeIcon('pass-filled', new ThemeColor('list.highlightForeground'));
-            item.description = l10n.t('current');
+            item.description = parentLabel ? `${l10n.t('current')} · ${parentLabel}` : l10n.t('current');
+        } else {
+            item.description = parentLabel;
+        }
+        if (parent) {
+            item.tooltip = l10n.t('{0} — parent branch: {1}', branch.name, parent);
         }
 
         return item;
@@ -116,8 +129,13 @@ export class BranchesProvider implements TreeDataProvider<BranchLeaf> {
 
         // Racine de l'arbre : les branches locales, à plat.
         if (!element) {
-            return this.gitRepository
-                .getBranches({ remote: false })
+            const repo = this.gitRepository;
+            return readParents(repo)
+                .catch(() => new Map<string, string>())
+                .then(parents => {
+                    this.parents = parents;
+                    return repo.getBranches({ remote: false });
+                })
                 .then(branches =>
                     branches
                         .filter(branch => (branch.name ?? '').toLowerCase().includes(this.filter))

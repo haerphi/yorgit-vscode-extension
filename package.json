@@ -199,6 +199,20 @@
                 "icon": "$(play)"
             },
             {
+                "command": "haerphi-yorgit.skip-rebase",
+                "title": "%cmd.skip-rebase.title%",
+                "icon": "$(debug-step-over)"
+            },
+            {
+                "command": "haerphi-yorgit.update-with-rebase",
+                "title": "%cmd.update-with-rebase.title%",
+                "icon": "$(sync)"
+            },
+            {
+                "command": "haerphi-yorgit.set-branch-parent",
+                "title": "%cmd.set-branch-parent.title%"
+            },
+            {
                 "command": "haerphi-yorgit.discard-file",
                 "title": "%cmd.discard-file.title%",
                 "icon": "$(discard)"
@@ -372,6 +386,11 @@
                     "group": "navigation"
                 },
                 {
+                    "command": "haerphi-yorgit.skip-rebase",
+                    "when": "view == changes && haerphi-yorgit.rebaseInProgress",
+                    "group": "navigation"
+                },
+                {
                     "command": "haerphi-yorgit.abort-rebase",
                     "when": "view == changes && haerphi-yorgit.rebaseInProgress",
                     "group": "navigation"
@@ -437,6 +456,16 @@
                     "command": "haerphi-yorgit.push",
                     "when": "view == branches && viewItem == branch-local-current",
                     "group": "1_sync@2"
+                },
+                {
+                    "command": "haerphi-yorgit.update-with-rebase",
+                    "when": "view == branches && viewItem =~ /^branch-local/",
+                    "group": "3_update@1"
+                },
+                {
+                    "command": "haerphi-yorgit.set-branch-parent",
+                    "when": "view == branches && viewItem =~ /^branch-local/",
+                    "group": "3_update@2"
                 },
                 {
                     "command": "haerphi-yorgit.delete-branch",
@@ -703,6 +732,20 @@
                     ],
                     "default": "oldest-first",
                     "description": "%config.rebase.defaultOrder.description%"
+                },
+                "haerphi-yorgit.rebase.rootBranches": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [
+                        "main",
+                        "master",
+                        "develop",
+                        "dev",
+                        "trunk"
+                    ],
+                    "description": "%config.rebase.rootBranches.description%"
                 }
             }
         }

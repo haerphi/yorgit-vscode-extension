@@ -13,6 +13,7 @@ type WebviewMessage =
     | { type: 'create-branch' }
     | { type: 'abort-rebase' }
     | { type: 'continue-rebase' }
+    | { type: 'skip-rebase' }
     | { type: 'push' }
     | { type: 'pull' };
 
@@ -75,6 +76,8 @@ export class CommitView implements vscode.WebviewViewProvider {
                 vscode.commands.executeCommand('haerphi-yorgit.abort-rebase');
             } else if (msg.type === 'continue-rebase') {
                 vscode.commands.executeCommand('haerphi-yorgit.continue-rebase');
+            } else if (msg.type === 'skip-rebase') {
+                vscode.commands.executeCommand('haerphi-yorgit.skip-rebase');
             } else if (msg.type === 'push') {
                 vscode.commands.executeCommand('haerphi-yorgit.push');
             } else if (msg.type === 'pull') {

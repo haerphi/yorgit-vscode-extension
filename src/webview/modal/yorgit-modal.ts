@@ -89,6 +89,10 @@ class YorgitModal extends LitElement {
             color: var(--vscode-descriptionForeground);
             font-size: 0.9em;
             line-height: 1.5;
+            /* Les listes de commits (aperçu de rebase) sont passées ligne par ligne. */
+            white-space: pre-wrap;
+            max-height: 50vh;
+            overflow-y: auto;
         }
 
         .warning-banner {
@@ -102,6 +106,7 @@ class YorgitModal extends LitElement {
             color: var(--vscode-foreground);
             font-size: 0.9em;
             line-height: 1.5;
+            white-space: pre-wrap;
         }
 
         .warning-icon {

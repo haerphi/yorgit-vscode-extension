@@ -15,6 +15,7 @@ const L = pick(
         rebaseOf: 'Rebasing',
         rebaseOnto: 'onto',
         continueRebase: 'Continue rebase',
+        skipRebase: 'Skip commit',
         abortRebase: 'Abort rebase',
         filesAdded: (n: number) => `${n} file${n > 1 ? 's' : ''} added`,
         filesStaged: (n: number) => `${n} file${n > 1 ? 's' : ''} staged`,
@@ -38,6 +39,7 @@ const L = pick(
         rebaseOf: 'Rebasage de',
         rebaseOnto: 'sur',
         continueRebase: 'Continuer le rebase',
+        skipRebase: 'Passer le commit',
         abortRebase: 'Annuler le rebase',
         filesAdded: (n: number) => `${n} fichier${n > 1 ? 's' : ''} ajouté${n > 1 ? 's' : ''}`,
         filesStaged: (n: number) => `${n} fichier${n > 1 ? 's' : ''} indexé${n > 1 ? 's' : ''}`,
@@ -457,6 +459,22 @@ export class YorgitCommit extends LitElement {
             background: var(--vscode-button-hoverBackground);
         }
 
+        .btn-skip {
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 3px;
+            border: 1px solid var(--vscode-button-secondaryBackground, transparent);
+            cursor: pointer;
+            font-size: 12px;
+            font-family: var(--vscode-font-family);
+            background: var(--vscode-button-secondaryBackground);
+            color: var(--vscode-button-secondaryForeground);
+        }
+
+        .btn-skip:hover {
+            background: var(--vscode-button-secondaryHoverBackground);
+        }
+
         .btn-abort {
             width: 100%;
             padding: 6px 10px;
@@ -501,6 +519,9 @@ export class YorgitCommit extends LitElement {
                 <div class="rebase-actions">
                     <button class="btn-continue" @click=${() => vscode.postMessage({ type: 'continue-rebase' })}>
                         ▶ ${L.continueRebase}
+                    </button>
+                    <button class="btn-skip" @click=${() => vscode.postMessage({ type: 'skip-rebase' })}>
+                        ⤼ ${L.skipRebase}
                     </button>
                     <button class="btn-abort" @click=${() => vscode.postMessage({ type: 'abort-rebase' })}>
                         ✕ ${L.abortRebase}

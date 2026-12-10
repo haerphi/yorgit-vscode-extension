@@ -40,3 +40,17 @@ export function getBlameConfig(): BlameConfig {
         delay: config.get<number>('blame.delay', 200),
     };
 }
+
+const DEFAULT_ROOT_BRANCHES = ['main', 'master', 'develop', 'dev', 'trunk'];
+
+/**
+ * Branches « racines » (jamais réécrites) : « Mettre à jour avec un rebase » s'y rebase avec
+ * `--rebase-merges` sur le merge-base, sans chercher d'ancienne base réécrite.
+ */
+export function getRootBranches(): string[] {
+    return vscode.workspace
+        .getConfiguration(SECTION)
+        .get<string[]>('rebase.rootBranches', DEFAULT_ROOT_BRANCHES)
+        .map(b => b.trim())
+        .filter(b => b.length > 0);
+}

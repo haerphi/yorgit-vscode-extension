@@ -32,6 +32,9 @@
     "cmd.resolve-conflict-theirs.title": "Prendre leurs modifications",
     "cmd.abort-rebase.title": "Annuler le rebase",
     "cmd.continue-rebase.title": "Continuer le rebase",
+    "cmd.skip-rebase.title": "Passer le commit",
+    "cmd.update-with-rebase.title": "Mettre à jour avec un rebase",
+    "cmd.set-branch-parent.title": "Définir la branche parente…",
     "cmd.discard-file.title": "Annuler les modifications",
     "cmd.discard-all.title": "Annuler toutes les modifications",
     "cmd.init-repo.title": "Initialiser un dépôt git",
@@ -66,6 +69,7 @@
     "config.rebase.defaultOrder.description": "Ordre d'affichage par défaut du panneau de rebase interactif. Modifiable à tout moment depuis le panneau lui-même.",
     "config.rebase.defaultOrder.enum.oldestFirst": "Le plus ancien commit en haut (ordre traditionnel de git)",
     "config.rebase.defaultOrder.enum.newestFirst": "Le plus récent commit en haut",
+    "config.rebase.rootBranches.description": "Branches racines, jamais réécrites (develop, main…). « Mettre à jour avec un rebase » rebase leurs enfants avec --rebase-merges sur le merge-base au lieu de chercher une ancienne base réécrite.",
     "config.blame.inline.description": "Affiche l'auteur et le commit de la ligne courante en fin de cette ligne.",
     "config.blame.statusBar.description": "Affiche l'auteur et le commit de la ligne courante dans la barre d'état.",
     "config.blame.delay.description": "Délai en millisecondes avant de blâmer une ligne nouvellement ciblée. Une valeur plus élevée réduit le nombre d'appels git lors des déplacements dans un fichier."

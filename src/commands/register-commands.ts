@@ -14,6 +14,7 @@ import { registerRebase } from './branch/rebase';
 import { registerRebaseInteractive } from './branch/rebase-interactive';
 import { registerSync } from './branch/sync';
 import { registerSwitch } from './branch/switch';
+import { registerUpdateWithRebase } from './branch/update-with-rebase';
 import { registerFileActions } from './changes/file-actions';
 import { registerStageHunk } from './changes/stage-hunk';
 import { registerStageUnstage } from './changes/stage-unstage';
@@ -22,6 +23,7 @@ import { registerAbortRebase } from './changes/abort-rebase';
 import { registerDiscard } from './changes/discard';
 import { registerContinueRebase } from './changes/continue-rebase';
 import { registerResolveConflict } from './changes/resolve-conflict';
+import { registerSkipRebase } from './changes/skip-rebase';
 import { registerShowLog } from './log/show-log';
 import { registerAddRemote } from './repo/add-remote';
 import { registerRepoSetup } from './repo/init-repo';
@@ -67,11 +69,13 @@ export function registerCommands(
         ...registerMerge(gitApi, context),
         ...registerRebase(gitApi, context),
         registerRebaseInteractive(gitApi, context),
+        ...registerUpdateWithRebase(gitApi, provider, context),
         registerShowLog(gitApi, context),
         ...registerResolveConflict(gitApi, context),
         ...registerDiscard(gitApi),
-        registerAbortRebase(gitApi),
-        registerContinueRebase(gitApi),
+        registerAbortRebase(gitApi, context),
+        registerContinueRebase(gitApi, context),
+        registerSkipRebase(gitApi, context),
         ...registerRepoSetup(gitApi),
         registerAddRemote(gitApi, context),
         ...registerBlame(gitApi, context),

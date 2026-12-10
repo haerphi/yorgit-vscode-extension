@@ -80,6 +80,14 @@
 - [x] Revert (commit inverse)
 - [x] Rebase simple
 - [x] Rebase simple : bouton « Rebaser (conserver les merges) » (`git rebase --rebase-merges`) proposé dans la confirmation quand la branche courante contient des commits de merge
+- [x] « Mettre à jour avec un rebase » (clic droit sur une branche locale) : synchronise une branche avec son parent même quand celui-ci a été rebasé et force-pushé, sans tag
+    - Parent mémorisé dans `git config branch.<branche>.parent`, demandé au premier usage (suggestion : branche distante la plus proche via merge-base), modifiable via « Définir la branche parente… », affiché en description dans la vue Branches (`↳ parent`)
+    - Détection de l'ancienne base : `fetch`, puis remontée de `origin/<parent>..<branche>` jusqu'au premier commit dont la clé auteur/date d'auteur/message (`%ae|%at|%s`) ou le `patch-id --stable` existe dans le nouveau parent, ou jusqu'au premier merge ; à défaut, le merge-base
+    - Aperçu avant d'agir : « N commits seront rejoués sur origin/<parent> », liste des commits, ancienne base expliquée, commande exacte ; avertissement si la détection paraît douteuse (aucun commit propre, nombre inhabituel) ou si le parent local diffère du distant ; bouton « Choisir la base… » pour une base manuelle
+    - Exécution : `git rebase --onto origin/<parent> <ancienne-base> <branche>`, ou `git rebase --rebase-merges origin/<parent>` pour un parent racine (réglage `haerphi-yorgit.rebase.rootBranches`) ; refus si le working tree est sale sur une autre branche, `--autostash` proposé sur la branche courante
+    - Conflits : bouton « Résoudre », suggestion d'activer `rerere.enabled`, puis Continuer / Passer le commit / Annuler (vue Changements et panneau de commit) ; la mise à jour reprend après « Continuer »
+    - Après coup : retour sur la branche d'origine, vérification `git log origin/<parent>..<branche>` (alerte si le nombre de commits diffère de l'aperçu) et proposition de `git push --force-with-lease` (jamais `--force`)
+- [x] Bouton « Passer le commit » (`git rebase --skip`) pendant un rebase en cours
 - [x] Rebase interactif (réordonner, squash/fixup, drop) _(WebviewPanel)_
 - [x] Code couleur par action dans le rebase interactif (bordure gauche + fond teinté par ligne : orange=reword, bleu=squash, violet=fixup, rouge+barré=drop, neutre=pick)
 - [x] Glisser-déposer pour réordonner les commits du rebase interactif (en plus des flèches Haut/Bas, conservées pour l'accessibilité clavier)
@@ -129,6 +137,7 @@
 
 - [x] `haerphi-yorgit.language` (auto/en/fr) — langue des webviews propres à YorGit (rebase, diff, conflits, log, commit). N'affecte pas les titres de commandes/notifications (`vscode.l10n.t()`), qui suivent toujours la langue d'affichage de VS Code — limitation de la plateforme, pas de notre code.
 - [x] `haerphi-yorgit.rebase.defaultOrder` (oldest-first/newest-first) — sens d'affichage initial du rebase interactif, togglable ensuite depuis le panneau
+- [x] `haerphi-yorgit.rebase.rootBranches` (défaut : main, master, develop, dev, trunk) — branches racines jamais réécrites : « Mettre à jour avec un rebase » y rebase les enfants avec `--rebase-merges` sur le merge-base
 - [x] `haerphi-yorgit.blame.inline` (bool, défaut vrai) — annotation blame en fin de ligne courante, basculable via la commande « Activer/désactiver le blame en ligne »
 - [x] `haerphi-yorgit.blame.statusBar` (bool, défaut vrai) — blame de la ligne courante dans la barre d'état
 - [x] `haerphi-yorgit.blame.delay` (ms, défaut 200) — délai avant de blâmer une ligne nouvellement ciblée

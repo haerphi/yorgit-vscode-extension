@@ -32,6 +32,9 @@
     "cmd.resolve-conflict-theirs.title": "Take Their Changes",
     "cmd.abort-rebase.title": "Abort Rebase",
     "cmd.continue-rebase.title": "Continue Rebase",
+    "cmd.skip-rebase.title": "Skip Commit",
+    "cmd.update-with-rebase.title": "Update with a Rebase",
+    "cmd.set-branch-parent.title": "Set Parent Branch…",
     "cmd.discard-file.title": "Discard Changes",
     "cmd.discard-all.title": "Discard All Changes",
     "cmd.init-repo.title": "Initialize Git Repository",
@@ -66,6 +69,7 @@
     "config.rebase.defaultOrder.description": "Default display order for the interactive rebase panel. Can always be toggled from the panel itself.",
     "config.rebase.defaultOrder.enum.oldestFirst": "Oldest commit on top (git's traditional order)",
     "config.rebase.defaultOrder.enum.newestFirst": "Newest commit on top",
+    "config.rebase.rootBranches.description": "Root branches, never rewritten (develop, main…). \"Update with a Rebase\" rebases their children with --rebase-merges onto the merge-base instead of looking for an old, rewritten base.",
     "config.blame.inline.description": "Show the author and commit of the current line at the end of that line.",
     "config.blame.statusBar.description": "Show the author and commit of the current line in the status bar.",
     "config.blame.delay.description": "Delay in milliseconds before blaming a newly focused line. Higher values reduce the number of git calls while moving through a file."
